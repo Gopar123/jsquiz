@@ -1,4 +1,4 @@
-    // --- STEP 1: Quiz Data ---
+
     const quizQuestions = [
       {
         question: "What keyword declares a variable that can't be reassigned?",
@@ -27,12 +27,12 @@
       },
     ];
 
-    // --- STEP 2: Logic Helpers ---
+    //STEP 2
     function checkAnswer(question, submittedAnswer) {
       return question.answer === String(submittedAnswer).toUpperCase().trim();
     }
 
-    // --- STEP 3: Grading Logic ---
+    //STEP 3
     function getGrade(percentage) {
       if (percentage >= 90) return { letter: "A", comment: "Distinction!" };
       if (percentage >= 80) return { letter: "B", comment: "Good." };
@@ -41,11 +41,11 @@
       return { letter: "F", comment: "Please take the test again." };
     }
 
-    // --- UI State Management ---
+    
     let currentIdx = 0;
     let selectedAnswers = [];
 
-    // DOM Elements
+    // DOM
     const questionText = document.getElementById("question-text");
     const choicesContainer = document.getElementById("choices-container");
     const prevBtn = document.getElementById("prev-btn");
@@ -58,32 +58,30 @@
     function renderQuestion() {
       const q = quizQuestions[currentIdx];
       
-      // Update header details
+    
       progressText.textContent = `Question ${currentIdx + 1} of ${quizQuestions.length}`;
       progressBar.style.width = `${((currentIdx + 1) / quizQuestions.length) * 100}%`;
       
-      // Update question string
       questionText.textContent = `${currentIdx + 1}. ${q.question}`;
-      
-      // Control Previous button state
+    
       prevBtn.disabled = currentIdx === 0;
 
-      // Reset choices container
+      
       choicesContainer.innerHTML = "";
 
-      // Check if user has already answered this question
+
       const savedAnswer = selectedAnswers[currentIdx];
       nextBtn.disabled = !savedAnswer;
       nextBtn.textContent = currentIdx === quizQuestions.length - 1 ? "Finish" : "Next";
 
-      // Render choice buttons
+    
       q.choices.forEach((choice) => {
-        const letter = choice.charAt(0); // Extract "A", "B", "C", or "D"
+        const letter = choice.charAt(0); 
         const isSelected = savedAnswer === letter;
         
         const btn = document.createElement("button");
         
-        // Dynamic Tailwind classes based on selection state
+    
         btn.className = `w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between font-medium choice-btn ${
           isSelected 
             ? "border-indigo-500 bg-indigo-600/10 text-indigo-400" 
@@ -97,7 +95,7 @@
     }
 
     function selectChoice(selectedBtn, letter) {
-      // Clear previous active states
+      
       document.querySelectorAll(".choice-btn").forEach((btn) => {
         btn.classList.remove("border-indigo-500", "bg-indigo-600/10", "text-indigo-400");
         btn.classList.add("border-slate-700", "bg-slate-800/50", "text-slate-300");
@@ -107,12 +105,12 @@
       selectedBtn.classList.remove("border-slate-700", "bg-slate-800/50", "text-slate-300");
       selectedBtn.classList.add("border-indigo-500", "bg-indigo-600/10", "text-indigo-400");
 
-      // Save user answer & enable next button
+      
       selectedAnswers[currentIdx] = letter;
       nextBtn.disabled = false;
     }
 
-    // Previous Button Click
+    
     prevBtn.addEventListener("click", () => {
       if (currentIdx > 0) {
         currentIdx--;
@@ -120,7 +118,7 @@
       }
     });
 
-    // Next/Finish Button Click
+    
     nextBtn.addEventListener("click", () => {
       if (currentIdx < quizQuestions.length - 1) {
         currentIdx++;
@@ -130,7 +128,7 @@
       }
     });
 
-    // --- STEP 4: Submit & Output Results ---
+    
     function showResults() {
       let score = 0;
 
@@ -143,7 +141,7 @@
       const percentage = Math.round((score / quizQuestions.length) * 100);
       const grade = getGrade(percentage);
 
-      // Display calculations in UI
+      
       document.getElementById("grade-letter").textContent = grade.letter;
       document.getElementById("grade-comment").textContent = grade.comment;
       document.getElementById("score-text").textContent = `You scored ${score} out of ${quizQuestions.length} (${percentage}%)`;
